@@ -1,0 +1,182 @@
+# The settings of sldn, the node in Delphi
+
+This is about [`sldn`](https://github.com/laspezia/sldn). The main node, `sldd`, has a file of its own, `sldd.conf`.
+
+[По-русски](settings-sldn-RU.md)
+
+## Where the file is
+
+By default it is `INI\sldn.ini` next to the program. Another file is named in the command line, together with any command:
+
+    sldn --config-file D:\Soldo\node2.ini run
+
+If there is no such file, the program makes it: all the settings are there with explanations, and all of them are switched off by a `;` at the beginning of the line. Remove the `;`, write your value and start the node again:
+the file is read once, at the start. The program never changes a file that exists.
+
+At the start the node says which file it has read. If there is a name it does not know, it says so too: `There is no such setting: [net] lisen`. Look at these lines after every change.
+
+## How it is written
+
+    ; a remark
+    [net]
+    listen = 33711
+
+- a name in square brackets begins a section, and the settings of the section follow it. The same name in different sections means different things: `listen` in `[net]` is for nodes, in `[rpc]` for wallets;
+- spaces around `=` do not matter, nor do capital letters in names;
+- a path with spaces may be written as it is or in quotes;
+- letters that are not Latin are read both in UTF-8 and in the encoding of Windows;
+- if a name is written twice in a section, the first one counts.
+
+## All the settings
+
+| Section | Name | If nothing is said | What it is |
+|---|---|---|---|
+| `[node]` | `folder` | the node does not start | where this node keeps its chain |
+| `[chain]` | `folder` | not used | the chain of an old `sldd`, to begin with |
+| `[net]` | `listen` | nobody can come to the node | the port for other nodes |
+| `[net]` | `friends` | nobody | nodes to connect to at once |
+| `[net]` | `only` | no limits | call these nodes and nobody else |
+| `[net]` | `testnet` | the real network | `1`: the test network |
+| `[rpc]` | `listen` | wallets are not answered | the port for wallets |
+| `[rpc]` | `user`, `password` | nobody is asked | ask wallets for a name and a password |
+| `[rpc]` | `origin` | no sites | the site whose pages may ask the node |
+| `[rpc]` | `public` | the node is yours only | `1`: the node is open to other people's wallets |
+| `[mine]` | `address` | the node does not mine | mine for this address |
+| `[mine]` | `threads` | `1` | how many threads mine |
+| `[service]` | `name` | `sldn` | the name of the Windows service |
+
+### [node] folder
+
+A folder of this node, empty at first. The node puts into it `blocks.data` (the blocks), `node.db` (the database that finds things in them), `peers.txt` (the nodes it knows), `pool.data` (payments that wait for a block) and the folder `log`.
+One may put `checkpoints.txt` there.
+
+**Two nodes cannot share a folder.** The second one stops at once: `Another node is running with the folder D:\Soldo\node1`. The first one does not suffer.
+
+### [chain] folder
+
+A folder with the chain of `sldd` older than build 782: `chain.data`, `idx.data` and the others. With it the command `sldn adopt` fills the new node without any network. The blocks are not copied, the node remembers where they lie in that
+file, so the folder must stay where it is as long as the node lives.
+
+It is only read. Several nodes may use one such folder, and it saves a lot of disk: the chain is there once, and every node adds about 3 GB of its own.
+
+### [net] listen
+
+The port where the node waits for other nodes. The usual one for Soldo is 33711, any free one will do.
+
+    listen = 33711
+    listen = 127.0.0.1:33711
+    listen = 127.0.0.1:33711, [::1]:33711
+
+A number alone means this port at 127.0.0.1. **For now `sldn` works only with 127.0.0.1 and [::1]**, that is, inside one computer: it is not ready for the live network yet, and any other address is refused with an explanation.
+
+If the port is taken, the node stops and names it: `Cannot listen on 127.0.0.1:33711`.
+
+### [net] friends, [net] only
+
+Addresses with ports, divided by commas:
+
+    friends = 127.0.0.1:33721, 127.0.0.1:33731
+
+With `friends` the node calls these addresses at once and gets acquainted with others through them. With `only` it calls these nodes and nobody else, but others may still come to it by themselves; to
+let nobody in, leave `[net] listen` out. A node without both waits until somebody comes.
+
+### [net] testnet
+
+`1` turns the test network on: it has a chain of its own, which begins from nothing, and the rules of the fork come early in it. The coins in it are worth nothing. It is for trying things out. The folder in `[node]` must be another one:
+the node does not mix the chains and stops if the folder is of the other network.
+
+### [rpc] listen
+
+The port for wallets and other programs that ask the node by HTTP. The usual one is 33712. It is written the same way as `[net] listen`, and it must be another port. A wallet is told about it in its command line:
+
+    sldw --daemon-address 127.0.0.1:33712 --wallet-file mywallet.wallet
+
+### [rpc] user, password
+
+The node answers only those who send this name and password. For wallets: `--daemon-address name:password@127.0.0.1:33712`.
+
+The password is written in the file as it is. Everybody who can read the file can see it, so do not take a password you use anywhere else.
+
+### [rpc] origin
+
+Browsers send requests on behalf of the pages they show, and any page could ask your node. Such requests are refused. Here one names the site that may do it, as `https://explorer.example`. `*` lets in any site, and that is dangerous for a node
+of your own.
+
+### [rpc] public
+
+`1` is for a node that serves other people's wallets. They can see the chain and send payments, but can neither mine with the node nor stop it.
+
+### [mine] address, threads
+
+If there is an address, the node mines for it from the very start. A node without neighbours in the real network does not mine, it waits. The same can be done by hand: `mine <address> 2` and `mine off`.
+
+### [service] name
+
+The name under which `sldn service install` puts the node into the services of Windows. If there is one such node on the computer, nothing has to be written here. If there are several, each needs a name of its own.
+
+## Several nodes on one computer
+
+One program is enough. Every node needs a file of its own with four things that nobody else has: the folder, the port for nodes, the port for wallets and, if it is going to be a service, the name.
+
+| | first | second |
+|---|---|---|
+| file | `D:\Soldo\node1.ini` | `D:\Soldo\node2.ini` |
+| `[node] folder` | `D:\Soldo\node1` | `D:\Soldo\node2` |
+| `[net] listen` | `33711` | `33721` |
+| `[rpc] listen` | `33712` | `33722` |
+| `[service] name` | `sldn1` | `sldn2` |
+
+`node1.ini`:
+
+    [node]
+    folder = D:\Soldo\node1
+    [net]
+    listen = 33711
+    [rpc]
+    listen = 33712
+    [service]
+    name = sldn1
+
+`node2.ini` is the same with the numbers of the second column, and it knows the first node:
+
+    [node]
+    folder = D:\Soldo\node2
+    [net]
+    listen = 33721
+    friends = 127.0.0.1:33711
+    [rpc]
+    listen = 33722
+    [service]
+    name = sldn2
+
+Start each in a window of its own:
+
+    sldn --config-file D:\Soldo\node1.ini run
+    sldn --config-file D:\Soldo\node2.ini run
+
+or, from a console opened as administrator, as services:
+
+    sldn --config-file D:\Soldo\node1.ini service install
+    sldn --config-file D:\Soldo\node2.ini service install
+
+Afterwards every command needs the same file: `sldn --config-file D:\Soldo\node2.ini service status`.
+
+The second node takes the chain from the first one over the wire. It is quicker to stop the first node and to copy its folder.
+
+An `sldd` can work beside them too, as long as the ports are different.
+
+## If something is wrong
+
+| The node says | What to do |
+|---|---|
+| `There was no such file, now there is` | the name of the file is wrong, or this is the first start. Open the file and fill it in |
+| `Where may this node keep its chain?` | write `[node] folder` |
+| `Another node is running with the folder` | give this node a folder of its own |
+| `Cannot listen on 127.0.0.1:33711` | the port is taken by another node or program, take another one in `[net] listen` |
+| `Cannot answer wallets on 127.0.0.1:33712` | the same for `[rpc] listen` |
+| `Expected a port or an address with a port` | it is not a number from 1 to 65535 and not an address like `127.0.0.1:33711` |
+| `This node is not for the live network yet` | only 127.0.0.1 and [::1] are allowed for now |
+| `The base in ... is of another network` | `testnet` has been changed, and the folder has not |
+| `There is no such setting` | a misprint in a name or in a section |
+
+The journal of a node is in its folder, `log\YEAR-MONTH-DAY.txt`.

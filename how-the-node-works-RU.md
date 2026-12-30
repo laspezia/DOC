@@ -60,6 +60,7 @@
 | 35 | `soldo.rpc` | что узел отвечает кошельку | — |
 | 36 | `sldn.http` | дверь, в которую кошелёк стучится | — |
 | 37 | `sldn.service` | узел без окна: служба Windows | `sldn run` |
+| 38 | `sldn.settings` | [файл настроек](settings-sldn-RU.md) | — |
 
 Если времени мало — прочти `soldo.tx`, `soldo.block`, `soldo.signature`, `soldo.judge`, `soldo.chain` и `soldo.sync`. У `soldo.curve` и `soldo.signature` довольно шапок: главное сказано
 там, а код — это формулы.

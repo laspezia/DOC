@@ -60,6 +60,7 @@ To try everything below on real blocks, start `sldn` and type the number of a bl
 | 35 | `soldo.rpc` | what a node answers a wallet | - |
 | 36 | `sldn.http` | the door a wallet knocks at | - |
 | 37 | `sldn.service` | a node without a window: a Windows service | `sldn run` |
+| 38 | `sldn.settings` | [the file of settings](settings-sldn-EN.md) | - |
 
 If there is little time, read `soldo.tx`, `soldo.block`, `soldo.signature`, `soldo.judge`, `soldo.chain` and `soldo.sync`. For `soldo.curve` and `soldo.signature` the headers are enough: the main thing is
 said there, and the code is formulas.
