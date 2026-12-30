@@ -61,6 +61,8 @@ To try everything below on real blocks, start `sldn` and type the number of a bl
 | 36 | `sldn.http` | the door a wallet knocks at | - |
 | 37 | `sldn.service` | a node without a window: a Windows service | `sldn run` |
 | 38 | `sldn.settings` | [the file of settings](settings-sldn-EN.md) | - |
+| 39 | `sldn.names` | nodes named by a name, not by an address | - |
+| 40 | `sldn.log` | the journal | - |
 
 If there is little time, read `soldo.tx`, `soldo.block`, `soldo.signature`, `soldo.judge`, `soldo.chain` and `soldo.sync`. For `soldo.curve` and `soldo.signature` the headers are enough: the main thing is
 said there, and the code is formulas.
@@ -208,6 +210,9 @@ hundred times, and `adopt` takes the same blocks again.
 **A power cut.** Changes gather in memory and go to the disk together: first the blocks, then the database. If it breaks in the middle, the file of blocks has an extra tail the database does not know of; it is cut
 off at the start. The opposite order would be a disaster: the database remembers a block that is not there. A few last seconds are lost, the neighbours will send them again.
 
+**The disk has failed.** It may be full, or unplugged, or another program may have locked the file. Now the node does not know what has got into the database and what is only in its own memory, and a new block would lie upon a hole. So it writes nothing any
+more and closes at once (`EzDisk`). What has been saved is whole, and the next start goes on from it.
+
 Where: `soldo.store`. The methods are read in pairs: `Push` and `Pop`, `Mark` and `Return`.
 
 ## 10. Branches
@@ -262,6 +267,9 @@ bad, we do not talk to its address for ten minutes.
 
 **The address book.** Addresses from stories are "hearsay" and are not passed on. The proven ones are those we have talked to ourselves. Without this difference one liar would fill the books of the whole network with
 invented addresses. A node calls a guest back by itself: if the guest answers on the port it has named, others may be told about it.
+
+**The very first neighbour.** A new node has an empty book and nobody to ask. For this there are **seed nodes**: a few names written in the program. They are called only when there is nobody else to call, and tell about the others. A name and not an address,
+because an address changes; `sldn.names` asks what is behind the name again and again.
 
 **One thread thinks, the others carry.** There are many connections, and each waits for its own, so a neighbour has two threads: one reads, one writes. But only one thread touches the chain and the neighbours, the
 thread of the node. The others put events into its queue: "bytes have come", "a neighbour has gone". This is exactly how the main thread of a VCL program lives with its messages, and for the same reason: there is no
@@ -350,6 +358,9 @@ A node is useful to the network as long as it is on. `sldn run` works without a 
 
 The service does not work as the system but under an account of its own, `NT SERVICE\sldn`, that has rights to the folder of the node and to nothing else. A node listens to strangers all day long; should there be a hole in it,
 the one who gets in will have the chain that everybody knows anyway, and not the whole computer.
+
+**How to talk to a service?** It has no window. So the program is started once more with a command, `sldn status`: it sees that another copy holds the folder and asks that one through the door for wallets. The chain is still read and changed by one program
+only.
 
 Where: `sldn.service`. The journal is `log` in the folder of the node.
 

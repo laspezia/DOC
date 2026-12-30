@@ -36,6 +36,9 @@ At the start the node says which file it has read. If there is a name it does no
 | `[net]` | `listen` | nobody can come to the node | the port for other nodes |
 | `[net]` | `friends` | nobody | nodes to connect to at once |
 | `[net]` | `only` | no limits | call these nodes and nobody else |
+| `[net]` | `seeds` | the ones the program knows | nodes to ask about the others |
+| `[net]` | `outside` | the port in `listen` | the port that is open on the router |
+| `[net]` | `hide` | the others are told | `1`: do not tell how to reach this node |
 | `[net]` | `testnet` | the real network | `1`: the test network |
 | `[rpc]` | `listen` | wallets are not answered | the port for wallets |
 | `[rpc]` | `user`, `password` | nobody is asked | ask wallets for a name and a password |
@@ -44,6 +47,7 @@ At the start the node says which file it has read. If there is a name it does no
 | `[mine]` | `address` | the node does not mine | mine for this address |
 | `[mine]` | `threads` | `1` | how many threads mine |
 | `[service]` | `name` | `sldn` | the name of the Windows service |
+| `[log]` | `days` | `30` | how many days the journal is kept |
 
 ### [node] folder
 
@@ -73,12 +77,22 @@ If the port is taken, the node stops and names it: `Cannot listen on 127.0.0.1:3
 
 ### [net] friends, [net] only
 
-Addresses with ports, divided by commas:
+Addresses or names with ports, divided by commas:
 
-    friends = 127.0.0.1:33721, 127.0.0.1:33731
+    friends = 127.0.0.1:33721, node.example:33711
+
+The address behind a name is asked for again every ten minutes, so a node whose address changes is found again by itself.
 
 With `friends` the node calls these addresses at once and gets acquainted with others through them. With `only` it calls these nodes and nobody else, but others may still come to it by themselves; to
 let nobody in, leave `[net] listen` out. A node without both waits until somebody comes.
+
+### [net] seeds, outside, hide
+
+These three are for a node that talks to the whole network. `sldn` does not do it yet, so for now they matter only in the test network.
+
+- `seeds`: nodes that are called only when there is nobody else to call. A new node learns about the others from them. The program knows several itself, here one can add more, by address or by name;
+- `outside`: other nodes are told to call the port from `listen`. If the router lets them in by another port, write it here. `sldn` does not ask the router to open a port, it has to be done by hand;
+- `hide = 1`: others are not told how to reach this node. It works as before, but nobody comes to it.
 
 ### [net] testnet
 
@@ -113,6 +127,24 @@ If there is an address, the node mines for it from the very start. A node withou
 ### [service] name
 
 The name under which `sldn service install` puts the node into the services of Windows. If there is one such node on the computer, nothing has to be written here. If there are several, each needs a name of its own.
+
+### [log] days
+
+The journal is in the folder of the node, `log\YEAR-MONTH-DAY.txt`, a file for each day. Files older than this are deleted. `0`: never.
+
+## Asking a node that is running
+
+A node that works as a service has no window. Start the program once more with the same settings and a command, and it asks the running node:
+
+    sldn --config-file D:\Soldo\node1.ini status
+    sldn --config-file D:\Soldo\node1.ini peers
+    sldn --config-file D:\Soldo\node1.ini mine off
+
+These are `status`, `info`, `peers`, `pool`, `block`, `last`, `list`, `tx`, `find`, `coin`, `mine`, `rollback` and `checkpoints`. The question goes through the port for wallets, so `[rpc] listen` must be set; the name and the password are taken from
+the same file. A node with `public = 1` does not take commands. If no node is running, the program opens the chain and answers itself.
+
+`checkpoints write` puts a file `checkpoints.txt` with the hashes of old blocks into the folder of the node. Another node that gets this file will check the chain up to the last of them quickly and will not let itself be led onto another one. Take such a
+file only from somebody you trust. The files of `sldd` and `sldn` are the same.
 
 ## Several nodes on one computer
 
@@ -159,7 +191,7 @@ or, from a console opened as administrator, as services:
     sldn --config-file D:\Soldo\node1.ini service install
     sldn --config-file D:\Soldo\node2.ini service install
 
-Afterwards every command needs the same file: `sldn --config-file D:\Soldo\node2.ini service status`.
+Afterwards every command needs the same file: `sldn --config-file D:\Soldo\node2.ini service status`. There are also `start`, `stop` and `remove`; the last one takes the service out and leaves the chain.
 
 The second node takes the chain from the first one over the wire. It is quicker to stop the first node and to copy its folder.
 
@@ -178,5 +210,8 @@ An `sldd` can work beside them too, as long as the ports are different.
 | `This node is not for the live network yet` | only 127.0.0.1 and [::1] are allowed for now |
 | `The base in ... is of another network` | `testnet` has been changed, and the folder has not |
 | `There is no such setting` | a misprint in a name or in a section |
+| `... cannot be written, the node has to stop` | the disk is full or has failed. Nothing is spoiled: make room and start the node, it goes on from the last block it has saved. A service tries again every minute by itself |
+| `The service ... belongs to another program` | this name is taken, write another one into `[service] name` |
+| `It can be asked, if there is a port` | the node is running, but has no `[rpc] listen` |
 
 The journal of a node is in its folder, `log\YEAR-MONTH-DAY.txt`.
