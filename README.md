@@ -4,12 +4,13 @@ Soldo (SLD) is a coin of the CryptoNote family. The programs and their code: [la
 
 Soldo (SLD) — монета семейства CryptoNote. Программы и их код: [laspezia/sld](https://github.com/laspezia/sld).
 
-The documents of `sldd`, `slddsvc`, `sldw` and `sldm` describe build 787, it is not out yet. For build 786 look into [README.md and doc of that build](https://github.com/laspezia/sld/tree/786).
+The documents of `sldd`, `slddsvc`, `sldw` and `sldm` describe build 787. For build 786 look into [README.md and doc of that build](https://github.com/laspezia/sld/tree/786).
 
-Документы о `sldd`, `slddsvc`, `sldw` и `sldm` описывают сборку 787, она ещё не вышла. О сборке 786 читайте [README.md и папку doc той сборки](https://github.com/laspezia/sld/tree/786).
+Документы о `sldd`, `slddsvc`, `sldw` и `sldm` описывают сборку 787. О сборке 786 читайте [README.md и папку doc той сборки](https://github.com/laspezia/sld/tree/786).
 
 | English | По-русски |
 |---|---|
+| [The plan of migration to the new daemon](migration-EN.md) | [План миграции на новый демон](migration-RU.md) |
 | [How to start: the node, the wallet, building](SLD-Start-EN.md) | [С чего начать: узел, кошелёк, сборка](SLD-Start-RU.md) |
 | [The settings of sldd, several nodes on one computer](settings-sldd-EN.md) | [Настройки sldd, несколько узлов на одном компьютере](settings-sldd-RU.md) |
 | [Payments: the wallet for shops and exchanges](payments-quick-start-EN.md) | [Платежи: кошелёк для магазинов и бирж](payments-quick-start-RU.md) |
