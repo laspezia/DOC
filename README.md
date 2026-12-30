@@ -7,6 +7,7 @@ Soldo (SLD) — монета семейства CryptoNote. Программы �
 | English | По-русски |
 |---|---|
 | [How to start: the node, the wallet, building](SLD-Start-EN.md) | [С чего начать: узел, кошелёк, сборка](SLD-Start-RU.md) |
+| [The settings of sldd, several nodes on one computer](settings-sldd-EN.md) | [Настройки sldd, несколько узлов на одном компьютере](settings-sldd-RU.md) |
 | [Payments: the wallet for shops and exchanges](payments-quick-start-EN.md) | [Платежи: кошелёк для магазинов и бирж](payments-quick-start-RU.md) |
 | [The node by HTTP](api-http-EN.md) | [Узел по HTTP](api-http-RU.md) |
 | [The node by JSON-RPC](api-json-EN.md) | [Узел по JSON-RPC](api-json-RU.md) |

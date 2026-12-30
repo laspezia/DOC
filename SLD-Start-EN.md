@@ -26,6 +26,7 @@ project lived until the end of 2026.
 
 Start `sldd`. At the first start it puts `sldd.conf` next to itself: all the settings are there with explanations, commented
 out. Remove the `#`, save, start again. The same names work in the command line with two dashes: `sldd --data-dir D:\sld`.
+Each setting, the ports among them, and how to keep several nodes on one computer: [settings-sldd-EN.md](settings-sldd-EN.md).
 What programs can ask the node is in [api-http-EN.md](api-http-EN.md) and [api-json-EN.md](api-json-EN.md).
 
 The chain is in the data directory, `%APPDATA%\sld` on Windows and `~/.sld` on Linux by default:
@@ -65,6 +66,9 @@ same `sldd.conf`, the log is `slddsvc.log` in the data directory.
 - `slddsvc status`, `slddsvc stop`, `slddsvc start`;
 - `slddsvc uninstall` - take it out, the chain stays;
 - `slddsvc run` - work in this window without installing, to try.
+
+One more node as a service of the same computer needs a name of its own, `service-name` in its settings, see
+[settings-sldd-EN.md](settings-sldd-EN.md#several-nodes-on-one-computer).
 
 The service has an account of its own that may only write to the folder with the chain. There is no console: to use its commands stop
 the service and start `sldd`.
