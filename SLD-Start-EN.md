@@ -6,7 +6,7 @@ Soldo (SLD) is a coin of the CryptoNote family: ring signatures, one-time addres
 work is Argon2d with 4 MB of memory, any computer can mine.
 
 This is how it is from block 14 500 000 on, about the 29th of January 2027. Until then a block comes every 20 seconds and the proof of
-work is a variant of CryptoNight. **Programs older than build 782 stop at that block, update before it.** What else changes there is in
+work is a variant of CryptoNight. **Programs older than build 782 do not know these rules, turn them off before that block.** What else changes there is in
 [ReleaseNotes.txt](https://github.com/laspezia/sld/blob/master/ReleaseNotes.txt).
 
 | Program | What it is |

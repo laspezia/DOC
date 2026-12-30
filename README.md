@@ -4,6 +4,10 @@ Soldo (SLD) is a coin of the CryptoNote family. The programs and their code: [la
 
 Soldo (SLD) — монета семейства CryptoNote. Программы и их код: [laspezia/sld](https://github.com/laspezia/sld).
 
+The documents of `sldd`, `slddsvc`, `sldw` and `sldm` describe build 787, it is not out yet. For build 786 look into [README.md and doc of that build](https://github.com/laspezia/sld/tree/786).
+
+Документы о `sldd`, `slddsvc`, `sldw` и `sldm` описывают сборку 787, она ещё не вышла. О сборке 786 читайте [README.md и папку doc той сборки](https://github.com/laspezia/sld/tree/786).
+
 | English | По-русски |
 |---|---|
 | [How to start: the node, the wallet, building](SLD-Start-EN.md) | [С чего начать: узел, кошелёк, сборка](SLD-Start-RU.md) |
