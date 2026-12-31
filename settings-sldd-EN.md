@@ -2,7 +2,7 @@
 
 [По-русски](settings-sldd-RU.md)
 
-The ports, the folder of the chain, the neighbours and everything else the node `sldd` and the service `slddsvc` can be told. For build 787.
+The ports, the folder of the chain, the neighbours and everything else the node `sldd` and the service `slddsvc` can be told. For builds 787 to 794.
 
 ## The file
 

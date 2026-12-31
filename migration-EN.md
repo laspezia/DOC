@@ -11,7 +11,7 @@ When it is clear that the new ones are all right, the old ones are turned off.
 
 It needs about 20 GB of disk and 400 MB of memory.
 
-1. Take a fresh build, 787 or newer: https://github.com/laspezia/sld/releases. Unpack it into a new folder, `D:\Soldo-new` for example.
+1. Take a fresh build, 794 or newer: https://github.com/laspezia/sld/releases. Unpack it into a new folder, `D:\Soldo-new` for example.
 2. Stop the old daemon with `exit`.
 3. Copy `chain.data` from the folder of the old chain into `D:\Soldo-new\chain`. By default the old chain is in `%APPDATA%\sld`, on Linux in `~/.sld`. The other files are not
    needed.
