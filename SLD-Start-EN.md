@@ -103,7 +103,9 @@ Name a node you know in `sldd.conf`, a line for each:
     add-peer = [2001:db8::1]:33711
 
 Nodes in one home network find each other too once one of them is named. For the others to reach your node, port 33711 has to
-be open in the firewall and on the router; the node asks the router itself by UPnP, `no-upnp = true` forbids it.
+be open in the firewall and on the router. The node asks the router itself by UPnP, `no-upnp = true` forbids it. In the Windows firewall it opens the
+port itself too, for this it needs the rights of an administrator: start it once with them, or press the button when Windows asks. `no-firewall-rule = true`
+leaves the firewall alone.
 
 ## Wallet
 

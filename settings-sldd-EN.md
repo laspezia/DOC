@@ -2,7 +2,7 @@
 
 [По-русски](settings-sldd-RU.md)
 
-The ports, the folder of the chain, the neighbours and everything else the node `sldd` and the service `slddsvc` can be told. For builds 787 to 794.
+The ports, the folder of the chain, the neighbours and everything else the node `sldd` and the service `slddsvc` can be told. For builds 787 to 796.
 
 ## The file
 
@@ -108,6 +108,7 @@ If something is not separate, the node does not start and says why:
 | `p2p-bind-ip` | all addresses, IPv4 and IPv6 | the address to listen at |
 | `p2p-external-port` | the same as `p2p-bind-port` | the port others see, if the router has another one open |
 | `no-upnp` | `false` | do not ask the router to open the port |
+| `no-firewall-rule` | `false` | do not open the port in the Windows firewall, nor the port for wallets if `rpc-bind-ip` lets other computers in. Since build 796 |
 | `hide-my-port` | `false` | do not tell the others how to reach this node |
 | `add-peer` | | a node to stay connected to. It goes into the list of known nodes at once, though it has not answered yet |
 | `add-priority-node` | | the same, but it gets into the list of known nodes only when it has answered |

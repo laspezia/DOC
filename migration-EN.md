@@ -28,7 +28,7 @@ It needs about 20 GB of disk and 400 MB of memory.
 The first start makes an index of the chain for about 20 minutes. It may be interrupted and goes on next time. Then the daemon catches up with the network and connects to the others,
 old and new.
 
-Port 33721 has to be open in the firewall, and on the router too if it does not open ports by itself. Take the same ports on all the nodes: they tell the new daemons from the old
+Port 33721 has to be open in the firewall, and on the router too if it does not open ports by itself. In the Windows firewall the daemon opens it itself since build 796, if it is started once as administrator. Take the same ports on all the nodes: they tell the new daemons from the old
 ones.
 
 For a Windows service and not a program, instead of step 6, in a console opened as administrator: `slddsvc install`. All the settings are in [settings-sldd-EN.md](settings-sldd-EN.md).
