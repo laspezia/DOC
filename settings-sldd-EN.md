@@ -17,7 +17,7 @@ Save it and start the node again: it is read only at the start.
 - A line is `name = value`. Everything after `#` is a comment, **in the middle of a line too**: a path or a password with `#` in it cannot be written here.
 - No quotation marks around a path with spaces.
 - A switch is `name = true` or `name = false`.
-- `add-peer`, `add-priority-node`, `add-exclusive-node` and `seed-node` may be repeated, a line for each node.
+- `add-peer`, `add-priority-node`, `add-exclusive-node` and `seed-node` are lists: a line for each node, two nodes in one line are an error. What is in the file and in the command line adds up.
 - A name that does not exist or a value that does not fit stops the node, it says which line is wrong.
 
 The same names work in the command line with two dashes in front, `sldd --rpc-bind-port 33722`, and there they are stronger than in the file.
@@ -109,9 +109,9 @@ If something is not separate, the node does not start and says why:
 | `p2p-external-port` | the same as `p2p-bind-port` | the port others see, if the router has another one open |
 | `no-upnp` | `false` | do not ask the router to open the port |
 | `hide-my-port` | `false` | do not tell the others how to reach this node |
-| `add-peer` | | a node you know: it is remembered and is one of the first to connect to |
-| `add-priority-node` | | a node to stay connected to |
-| `add-exclusive-node` | | talk only to these nodes and to nobody else, `add-priority-node` and `seed-node` do not work then |
+| `add-peer` | | a node to stay connected to. It goes into the list of known nodes at once, though it has not answered yet |
+| `add-priority-node` | | the same, but it gets into the list of known nodes only when it has answered |
+| `add-exclusive-node` | | connect only to these nodes, `add-peer`, `add-priority-node`, `seed-node` and the list of known nodes are not used then. Those who connect to this node themselves are let in all the same |
 | `seed-node` | those in the program | whom a new node asks about the others |
 | `allow-local-ip` | `false` | take addresses of home networks from any node. Without it only a node of the same network is believed |
 
