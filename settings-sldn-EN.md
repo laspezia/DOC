@@ -41,7 +41,7 @@ file, not next to itself. At the first start the node says where the values have
 | `add-peer`, `add-priority-node` | `[net] friends` |
 | `add-exclusive-node` | `[net] only` |
 | `seed-node` | `[net] seeds` |
-| `p2p-external-port`, `hide-my-port`, `testnet` | `[net] outside`, `hide`, `testnet` |
+| `p2p-external-port`, `hide-my-port`, `no-firewall-rule`, `testnet` | `[net] outside`, `hide`, `nofirewall`, `testnet` |
 | `rpc-bind-ip`, `rpc-bind-port` | `[rpc] listen`; `33712` if no port is named |
 | `rpc-user`, `rpc-password`, `public` | `[rpc] user`, `password`, `public` |
 | `rpc-allow-origin` | `[rpc] origin`; `*` if no site is named and the node is public, as `sldd` itself does |
@@ -63,6 +63,7 @@ The ports are the same, so the two nodes cannot work at once: stop `sldd` or giv
 | `[net]` | `seeds` | the ones the program knows | nodes to ask about the others |
 | `[net]` | `outside` | the port in `listen` | the port that is open on the router |
 | `[net]` | `hide` | the others are told | `1`: do not tell how to reach this node |
+| `[net]` | `nofirewall` | the node opens its port itself | `1`: leave the Windows firewall alone |
 | `[net]` | `testnet` | the real network | `1`: the test network |
 | `[rpc]` | `listen` | wallets are not answered | the port for wallets |
 | `[rpc]` | `user`, `password` | nobody is asked | ask wallets for a name and a password |
@@ -95,7 +96,11 @@ The port where the node waits for other nodes. The usual one for Soldo is 33711,
     listen = 127.0.0.1:33711
     listen = 127.0.0.1:33711, [::1]:33711
 
-A number alone means this port at 127.0.0.1. **For now `sldn` works only with 127.0.0.1 and [::1]**, that is, inside one computer: it is not ready for the live network yet, and any other address is refused with an explanation.
+A number alone means this port at every address of the computer. With an address the node waits only there: at 127.0.0.1 only programs of the same computer can come. In the test network a number alone means the port at 127.0.0.1.
+
+The node opens a port that other computers come to in the Windows firewall itself, before it begins to listen: `Port 33711 is open for this program in the Windows firewall now`. This needs the rights of an administrator: start the node with them
+once, or install it as a service. Where Windows gives the rights without asking, it manages without that. A rule that forbids something to the program is left alone, the node only names it. The port for wallets is opened in the same way if
+`[rpc] listen` lets other computers in and there is no rule for this port yet. `nofirewall = 1` switches all this off.
 
 If the port is taken, the node stops and names it: `Cannot listen on 127.0.0.1:33711`.
 
@@ -108,11 +113,9 @@ Addresses or names with ports, divided by commas:
 The address behind a name is asked for again every ten minutes, so a node whose address changes is found again by itself.
 
 With `friends` the node calls these addresses at once and gets acquainted with others through them. With `only` it calls these nodes and nobody else, but others may still come to it by themselves; to
-let nobody in, leave `[net] listen` out. A node without both waits until somebody comes.
+let nobody in, leave `[net] listen` out. A node without both begins with the seed nodes.
 
 ### [net] seeds, outside, hide
-
-These three are for a node that talks to the whole network. `sldn` does not do it yet, so for now they matter only in the test network.
 
 - `seeds`: nodes that are called only when there is nobody else to call. A new node learns about the others from them. The program knows several itself, here one can add more, by address or by name;
 - `outside`: other nodes are told to call the port from `listen`. If the router lets them in by another port, write it here. `sldn` does not ask the router to open a port, it has to be done by hand;
@@ -125,7 +128,7 @@ the node does not mix the chains and stops if the folder is of the other network
 
 ### [rpc] listen
 
-The port for wallets and other programs that ask the node by HTTP. The usual one is 33712. It is written the same way as `[net] listen`, and it must be another port. A wallet is told about it in its command line:
+The port for wallets and other programs that ask the node by HTTP. The usual one is 33712. It is written the same way as `[net] listen`, but a number alone always means 127.0.0.1 here: the wallets of this computer only. To let others in, name an address, `0.0.0.0:33712`. It must be another port than the one for nodes. A wallet is told about it in its command line:
 
     sldw --daemon-address 127.0.0.1:33712 --wallet-file mywallet.wallet
 
@@ -231,7 +234,8 @@ An `sldd` can work beside them too, as long as the ports are different.
 | `Cannot listen on 127.0.0.1:33711` | the port is taken by another node or program, take another one in `[net] listen` |
 | `Cannot answer wallets on 127.0.0.1:33712` | the same for `[rpc] listen` |
 | `Expected a port or an address with a port` | it is not a number from 1 to 65535 and not an address like `127.0.0.1:33711` |
-| `This node is not for the live network yet` | only 127.0.0.1 and [::1] are allowed for now |
+| `Port ... is not open for this program in the Windows firewall` | start the node once as administrator, or allow it in the window that Windows shows |
+| `The Windows firewall does not let others connect` | the rule it names forbids it. Delete the rule if this is not what you want |
 | `The base in ... is of another network` | `testnet` has been changed, and the folder has not |
 | `There is no such setting` | a misprint in a name or in a section |
 | `... cannot be written, the node has to stop` | the disk is full or has failed. Nothing is spoiled: make room and start the node, it goes on from the last block it has saved. A service tries again every minute by itself |

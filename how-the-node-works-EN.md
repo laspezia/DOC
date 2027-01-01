@@ -4,8 +4,7 @@ A document to read together with the code. Go from top to bottom: every section 
 its header says the same in more detail, and the code is below.
 
 The code is `sldn`, a node of Soldo written in Delphi so that it can be read and understood. The rules of the network are the same as in `sldd`, the main node in C++, and so is everything said here about
-blocks, payments and neighbours. `sldn` can read the chain, check everything in it, keep it, choose between branches, talk to other nodes, pass payments on, answer wallets and mine blocks. It is still being
-worked on and does not connect to the live network yet.
+blocks, payments and neighbours. `sldn` can read the chain, check everything in it, keep it, choose between branches, talk to other nodes, pass payments on, answer wallets and mine blocks.
 
 [По-русски](how-the-node-works-RU.md)
 
@@ -64,6 +63,7 @@ To try everything below on real blocks, start `sldn` and type the number of a bl
 | 39 | `sldn.conf` | the values of `sldd.conf` for the first file of settings | - |
 | 40 | `sldn.names` | nodes named by a name, not by an address | - |
 | 41 | `sldn.log` | the journal | - |
+| 42 | `sldn.firewall` | the port of the node in the Windows firewall | - |
 
 If there is little time, read `soldo.tx`, `soldo.block`, `soldo.signature`, `soldo.judge`, `soldo.chain` and `soldo.sync`. For `soldo.curve` and `soldo.signature` the headers are enough: the main thing is
 said there, and the code is formulas.
@@ -276,8 +276,6 @@ because an address changes; `sldn.names` asks what is behind the name again and 
 thread of the node. The others put events into its queue: "bytes have come", "a neighbour has gone". This is exactly how the main thread of a VCL program lives with its messages, and for the same reason: there is no
 need for locks, nor for guessing who is changing what now. It takes the blocks that wait for the court one by one, between the events, and so it answers the neighbours even while catching up.
 
-**This machine only.** For now `sldn` can only connect to 127.0.0.1: it is a constant in `sldn.net` and not a setting. The live network comes when the program is ready for it.
-
 Where: `soldo.sync` and `soldo.node`, the headers. To try: `[net] testnet=1` and two nodes on one machine; `tools\net-test.ps1` does it by itself, together with two real C++ nodes.
 
 ## 12. The queue of payments
@@ -388,6 +386,8 @@ Where: `sldn.service`. The journal is `log` in the folder of the node.
 - **The real chain over the wire.** A new C++ node has taken 529 thousand blocks from ours, a new one of ours 368 thousand from a C++ node, the hashes are the same.
 - **Power cuts.** The node is killed at a random moment twelve times in a row, and every time the chain is whole and goes on.
 
+- **The live network.** Since January 1, 2027 `sldn` connects to real nodes.
+
 ## What is not there yet
 
-The live network: `sldn` talks only to the machine it runs on.
+Asking the router to open the port (UPnP), and reading the chain that `sldd` of build 782 or later keeps: the node takes it over the network.
