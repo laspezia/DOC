@@ -13,12 +13,16 @@ window stop it properly too. Everything the node says goes to the journal as wel
 
 | Colour | In the journal | What it is |
 |---|---|---|
-| green | `ok` | done: the chain is open, the port is listened on, the node has caught up, a block of our own has been found |
-| white | `step` | a new stage has begun |
+| light blue | `step` | a step, a new stage has begun: the start, the search for neighbours, catching up |
+| green | `ok` | it has come off: the chain is open, the port is listened on, the node has caught up |
+| red | `ERROR` | it has not |
+| violet | `ok` | this node has found a block itself |
+| blue | `branch` | blocks of another branch and going over to it |
 | yellow | `WARN` | it works all the same, but it is worth a look |
-| red | `ERROR` | an error |
 | usual | | everyday business: a new neighbour, a new block |
 | grey | | a detail that need not be read |
+
+Before the text there is the topic: `node`, `chain`, `net`, `sync`, `peer`, `block`, `wallet`, `mine`. Each has a colour of its own.
 
 If something is missing, the node says what and stays to wait for commands; `net` tries to start it again. The only thing that can be missing at first is the folder, `[node] folder`.
 

@@ -369,8 +369,8 @@ The service does not work as the system but under an account of its own, `NT SER
 the one who gets in will have the chain that everybody knows anyway, and not the whole computer.
 
 **What the node is busy with.** It has five stages: it looks for neighbours, takes the blocks of `sldd`, catches up with the network, is level with everybody, is left alone. When the stage changes, there is a line in the window. The colour tells how things are going:
-green is what has been done, white is the beginning of a new stage, yellow is what is worth a look, red is an error, grey is details. The one who speaks decides it (`soldo.tone`), and the window paints it (`sldn.screen`). In the journal there is a word instead of a
-colour: `ok`, `step`, `WARN`, `ERROR`. The command `stat` shows everything at once, and `connects` shows the neighbours.
+light blue is a new stage, green is what has come off, red is what has not, violet is a block of our own, blue is another branch, yellow is what is worth a look, grey is details. The one who speaks decides it (`soldo.tone`), and the window paints it (`sldn.screen`). In the journal there is a word instead of a
+colour: `step`, `ok`, `ERROR`, `WARN`, `branch`. The command `stat` shows everything at once, and `connects` shows the neighbours.
 
 **How to talk to a service?** It has no window. So the program is started once more with a command, `sldn status`: it sees that another copy holds the folder and asks that one through the door for wallets. The chain is still read and changed by one program
 only.
