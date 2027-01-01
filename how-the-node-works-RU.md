@@ -61,8 +61,9 @@
 | 36 | `sldn.http` | дверь, в которую кошелёк стучится | — |
 | 37 | `sldn.service` | узел без окна: служба Windows | `sldn run` |
 | 38 | `sldn.settings` | [файл настроек](settings-sldn-RU.md) | — |
-| 39 | `sldn.names` | узлы, названные именем, а не адресом | — |
-| 40 | `sldn.log` | журнал | — |
+| 39 | `sldn.conf` | значения из `sldd.conf` для первого файла настроек | — |
+| 40 | `sldn.names` | узлы, названные именем, а не адресом | — |
+| 41 | `sldn.log` | журнал | — |
 
 Если времени мало — прочти `soldo.tx`, `soldo.block`, `soldo.signature`, `soldo.judge`, `soldo.chain` и `soldo.sync`. У `soldo.curve` и `soldo.signature` довольно шапок: главное сказано
 там, а код — это формулы.

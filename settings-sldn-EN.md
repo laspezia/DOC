@@ -13,6 +13,8 @@ By default it is `INI\sldn.ini` next to the program. Another file is named in th
 If there is no such file, the program makes it: all the settings are there with explanations, and all of them are switched off by a `;` at the beginning of the line. Remove the `;`, write your value and start the node again:
 the file is read once, at the start. The program never changes a file that exists.
 
+If there is an `sldd.conf` next to the program, the new file gets its values at once, see [below](#a-file-made-from-slddconf).
+
 At the start the node says which file it has read. If there is a name it does not know, it says so too: `There is no such setting: [net] lisen`. Look at these lines after every change.
 
 ## How it is written
@@ -26,6 +28,28 @@ At the start the node says which file it has read. If there is a name it does no
 - a path with spaces may be written as it is or in quotes;
 - letters that are not Latin are read both in UTF-8 and in the encoding of Windows;
 - if a name is written twice in a section, the first one counts.
+
+## A file made from sldd.conf
+
+Where `sldd` has worked already, nothing has to be written twice. Put `sldn.exe` next to `sldd.conf` and start it: the new `sldn.ini` is filled in. For a file named with `--config-file` the program looks for `sldd.conf` next to that
+file, not next to itself. At the first start the node says where the values have come from and what it has not taken.
+
+| `sldd.conf` | `sldn.ini` |
+|---|---|
+| `data-dir` | `[node] folder`: the folder `sldn` inside that one. `sldn` cannot read the new kind of chain of `sldd`, it keeps its own |
+| `p2p-bind-ip`, `p2p-bind-port` | `[net] listen`; `33711` if no port is named |
+| `add-peer`, `add-priority-node` | `[net] friends` |
+| `add-exclusive-node` | `[net] only` |
+| `seed-node` | `[net] seeds` |
+| `p2p-external-port`, `hide-my-port`, `testnet` | `[net] outside`, `hide`, `testnet` |
+| `rpc-bind-ip`, `rpc-bind-port` | `[rpc] listen`; `33712` if no port is named |
+| `rpc-user`, `rpc-password`, `public` | `[rpc] user`, `password`, `public` |
+| `rpc-allow-origin` | `[rpc] origin`; `*` if no site is named and the node is public, as `sldd` itself does |
+| `start-mining`, `mining-threads` | `[mine] address`, `threads` |
+
+`sldn` has nothing for the rest. `service-name` is left out on purpose: `slddsvc` may already be installed under that name. If there is no `data-dir`, write the folder into `[node]` yourself.
+
+The ports are the same, so the two nodes cannot work at once: stop `sldd` or give `sldn` other ports. `sldd.conf` is read once, while there is no `sldn.ini`. To have the file filled in again, delete `sldn.ini` and start the program.
 
 ## All the settings
 

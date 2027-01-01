@@ -61,8 +61,9 @@ To try everything below on real blocks, start `sldn` and type the number of a bl
 | 36 | `sldn.http` | the door a wallet knocks at | - |
 | 37 | `sldn.service` | a node without a window: a Windows service | `sldn run` |
 | 38 | `sldn.settings` | [the file of settings](settings-sldn-EN.md) | - |
-| 39 | `sldn.names` | nodes named by a name, not by an address | - |
-| 40 | `sldn.log` | the journal | - |
+| 39 | `sldn.conf` | the values of `sldd.conf` for the first file of settings | - |
+| 40 | `sldn.names` | nodes named by a name, not by an address | - |
+| 41 | `sldn.log` | the journal | - |
 
 If there is little time, read `soldo.tx`, `soldo.block`, `soldo.signature`, `soldo.judge`, `soldo.chain` and `soldo.sync`. For `soldo.curve` and `soldo.signature` the headers are enough: the main thing is
 said there, and the code is formulas.
