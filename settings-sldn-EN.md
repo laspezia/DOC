@@ -8,8 +8,17 @@ This is about [`sldn`](https://github.com/laspezia/sldn). The main node, `sldd`,
 
     sldn
 
-This is enough: the node opens its chain, connects to the others and tells what is going on. Commands can be typed in the same window: `status`, `peers`, the number of a block, `help` for the list of them, `exit` to stop the node. Ctrl+C and closing the
+This is enough: the node opens its chain, connects to the others and tells what is going on. Commands can be typed in the same window: `stat` for what the node is busy with, the chain, the network and mining; `connects` for the neighbours; the number of a block; `help` for the list of all; `exit` to stop the node. Ctrl+C and closing the
 window stop it properly too. Everything the node says goes to the journal as well.
+
+| Colour | In the journal | What it is |
+|---|---|---|
+| green | `ok` | done: the chain is open, the port is listened on, the node has caught up, a block of our own has been found |
+| white | `step` | a new stage has begun |
+| yellow | `WARN` | it works all the same, but it is worth a look |
+| red | `ERROR` | an error |
+| usual | | everyday business: a new neighbour, a new block |
+| grey | | a detail that need not be read |
 
 If something is missing, the node says what and stays to wait for commands; `net` tries to start it again. The only thing that can be missing at first is the folder, `[node] folder`.
 
@@ -196,7 +205,7 @@ A node that works as a service has no window. Start the program once more with t
     sldn --config-file D:\Soldo\node1.ini peers
     sldn --config-file D:\Soldo\node1.ini mine off
 
-These are `status`, `info`, `peers`, `pool`, `block`, `last`, `list`, `tx`, `find`, `coin`, `mine`, `rollback` and `checkpoints`. The question goes through the port for wallets, so `[rpc] listen` must be set; the name and the password are taken from
+These are `stat`, `connects`, `info`, `peers`, `pool`, `block`, `last`, `list`, `tx`, `find`, `coin`, `mine`, `rollback` and `checkpoints`. The question goes through the port for wallets, so `[rpc] listen` must be set; the name and the password are taken from
 the same file. A node with `public = 1` does not take commands. If no node is running, the program opens the chain and answers itself.
 
 `checkpoints write` puts a file `checkpoints.txt` with the hashes of old blocks into the folder of the node. Another node that gets this file will check the chain up to the last of them quickly and will not let itself be led onto another one. Take such a

@@ -64,7 +64,9 @@ To try everything below on real blocks, start `sldn` and type the number of a bl
 | 40 | `sldn.conf` | the values of `sldd.conf` for the first file of settings | - |
 | 41 | `sldn.names` | nodes named by a name, not by an address | - |
 | 42 | `sldn.log` | the journal | - |
-| 43 | `sldn.firewall` | the port of the node in the Windows firewall | - |
+| 43 | `soldo.tone`, `sldn.screen` | a success, trouble or a detail: the colour of a line in the window | - |
+| 44 | `sldn.version` | what program it is | `version` |
+| 45 | `sldn.firewall` | the port of the node in the Windows firewall | - |
 
 If there is little time, read `soldo.tx`, `soldo.block`, `soldo.signature`, `soldo.judge`, `soldo.chain` and `soldo.sync`. For `soldo.curve` and `soldo.signature` the headers are enough: the main thing is
 said there, and the code is formulas.
@@ -365,6 +367,10 @@ A node is useful to the network as long as it is on. `sldn` without any words wo
 
 The service does not work as the system but under an account of its own, `NT SERVICE\sldn`, that has rights to the folder of the node and to nothing else. A node listens to strangers all day long; should there be a hole in it,
 the one who gets in will have the chain that everybody knows anyway, and not the whole computer.
+
+**What the node is busy with.** It has five stages: it looks for neighbours, takes the blocks of `sldd`, catches up with the network, is level with everybody, is left alone. When the stage changes, there is a line in the window. The colour tells how things are going:
+green is what has been done, white is the beginning of a new stage, yellow is what is worth a look, red is an error, grey is details. The one who speaks decides it (`soldo.tone`), and the window paints it (`sldn.screen`). In the journal there is a word instead of a
+colour: `ok`, `step`, `WARN`, `ERROR`. The command `stat` shows everything at once, and `connects` shows the neighbours.
 
 **How to talk to a service?** It has no window. So the program is started once more with a command, `sldn status`: it sees that another copy holds the folder and asks that one through the door for wallets. The chain is still read and changed by one program
 only.
