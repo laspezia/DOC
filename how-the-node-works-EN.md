@@ -265,6 +265,9 @@ neighbour will send its branch; whether to switch is for `soldo.chain` from the 
 The neighbour is not trusted in anything. Every block goes through the same court, the hash of each is compared with what has been asked for, and "how many blocks I have" is only a promise. If it has sent something
 bad, we do not talk to its address for ten minutes.
 
+An old program is an exception: it does not know of the fork at the block 14 500 000 and builds a chain of its own by the former rules. Its blocks are not taken either, but it is remembered by the number a node chooses for itself at every start, and
+not by the address: a new program often works on the same computer, and it has done nothing wrong.
+
 **A new block.** It has come, it is good, it has continued the chain: we pass it on to everybody except the one who has sent it. If we do not know the previous one, we are behind and have to catch up.
 
 **The address book.** Addresses from stories are "hearsay" and are not passed on. The proven ones are those we have talked to ourselves. Without this difference one liar would fill the books of the whole network with
