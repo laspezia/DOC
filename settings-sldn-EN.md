@@ -4,6 +4,22 @@ This is about [`sldn`](https://github.com/laspezia/sldn). The main node, `sldd`,
 
 [По-русски](settings-sldn-RU.md)
 
+## Starting
+
+    sldn
+
+This is enough: the node opens its chain, connects to the others and tells what is going on. Commands can be typed in the same window: `status`, `peers`, the number of a block, `help` for the list of them, `exit` to stop the node. Ctrl+C and closing the
+window stop it properly too. Everything the node says goes to the journal as well.
+
+If something is missing, the node says what and stays to wait for commands; `net` tries to start it again. The only thing that can be missing at first is the folder, `[node] folder`.
+
+| | |
+|---|---|
+| `sldn` | the node with commands |
+| `sldn run` | the node without commands, until Ctrl+C: for the task scheduler and other programs |
+| `sldn service install` | the node as a Windows service |
+| `sldn offline` | only commands, without the network: to look at the chain |
+
 ## Where the file is
 
 By default it is `INI\sldn.ini` next to the program. Another file is named in the command line, together with any command:
@@ -36,7 +52,7 @@ file, not next to itself. At the first start the node says where the values have
 
 | `sldd.conf` | `sldn.ini` |
 |---|---|
-| `data-dir` | `[node] folder`: the folder `sldn` inside that one. `sldn` cannot read the new kind of chain of `sldd`, it keeps its own |
+| `data-dir` | `[node] folder`: the folder `sldn` inside that one. If the chain of `sldd` is there already, `[chain] folder` too: the node takes the blocks from it |
 | `p2p-bind-ip`, `p2p-bind-port` | `[net] listen`; `33711` if no port is named |
 | `add-peer`, `add-priority-node` | `[net] friends` |
 | `add-exclusive-node` | `[net] only` |
@@ -56,7 +72,7 @@ The ports are the same, so the two nodes cannot work at once: stop `sldd` or giv
 | Section | Name | If nothing is said | What it is |
 |---|---|---|---|
 | `[node]` | `folder` | the node does not start | where this node keeps its chain |
-| `[chain]` | `folder` | not used | the chain of an old `sldd`, to begin with |
+| `[chain]` | `folder` | the blocks come over the network | the folder of `sldd`, to take the blocks from |
 | `[net]` | `listen` | nobody can come to the node | the port for other nodes |
 | `[net]` | `friends` | nobody | nodes to connect to at once |
 | `[net]` | `only` | no limits | call these nodes and nobody else |
@@ -79,14 +95,27 @@ The ports are the same, so the two nodes cannot work at once: stop `sldd` or giv
 A folder of this node, empty at first. The node puts into it `blocks.data` (the blocks), `node.db` (the database that finds things in them), `peers.txt` (the nodes it knows), `pool.data` (payments that wait for a block) and the folder `log`.
 One may put `checkpoints.txt` there.
 
+The whole chain takes 17.4 GB and grows; with the blocks of `sldd` (see below) the node has 3 GB of its own.
+
+If this is the folder of `sldd` itself, the one with `chain.data`, the node understands it so: it takes the blocks from there and keeps its own things inside, in the folder `sldn`.
+
 **Two nodes cannot share a folder.** The second one stops at once: `Another node is running with the folder D:\Soldo\node1`. The first one does not suffer.
 
 ### [chain] folder
 
-A folder with the chain of `sldd` older than build 782: `chain.data`, `idx.data` and the others. With it the command `sldn adopt` fills the new node without any network. The blocks are not copied, the node remembers where they lie in that
-file, so the folder must stay where it is as long as the node lives.
+The folder of `sldd`, the one with `chain.data`; any build will do. The first thing a new node does is to take the blocks from that file, not from the network:
 
-It is only read. Several nodes may use one such folder, and it saves a lot of disk: the chain is there once, and every node adds about 3 GB of its own.
+    [node]
+    folder = D:\Soldo\node1
+    [chain]
+    folder = D:\Soldo\sldd
+
+It is done once and takes about half an hour. The node can be stopped at any moment, the next start goes on. `sldd` may work meanwhile: its file is only read. Every block is checked in the same way as one that has come over the network.
+
+The blocks are not copied, the node remembers where they lie in that file. So the folder must stay where it is as long as the node lives, and the chain of `sldd` must not be deleted. Several nodes may use one such folder, and it saves a lot of disk: the
+chain is there once, and every node adds about 3 GB of its own.
+
+`sldn adopt` does the same without the network.
 
 ### [net] listen
 
@@ -229,7 +258,8 @@ An `sldd` can work beside them too, as long as the ports are different.
 | The node says | What to do |
 |---|---|
 | `There was no such file, now there is` | the name of the file is wrong, or this is the first start. Open the file and fill it in |
-| `Where may this node keep its chain?` | write `[node] folder` |
+| `Where may this node keep its chain` | write `[node] folder` |
+| `The block ... is not where the base says` | the chain of `sldd` the node has taken its blocks from has been deleted, moved or begun anew. Put it back or write the new place into `[chain] folder`; if it is gone, empty the folder of the node, and it will begin from the start |
 | `Another node is running with the folder` | give this node a folder of its own |
 | `Cannot listen on 127.0.0.1:33711` | the port is taken by another node or program, take another one in `[net] listen` |
 | `Cannot answer wallets on 127.0.0.1:33712` | the same for `[rpc] listen` |

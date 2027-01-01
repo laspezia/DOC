@@ -16,7 +16,7 @@ because all of them count by the same rules and come to the same answer.
 Hence the main law of all this code: **the answer must match the answers of the other nodes to the last bit.** An oddity in the rules is a rule too. To correct it "for the better" means to leave for a chain of
 one's own. Rules can be changed only from a height announced beforehand; there is one, block 14 500 000.
 
-To try everything below on real blocks, start `sldn` and type the number of a block.
+To try everything below on real blocks, start `sldn` and type the number of a block. `sldn offline` is the same without the network: only to look at the chain that is there already.
 
 ## The order of reading
 
@@ -40,30 +40,31 @@ To try everything below on real blocks, start `sldn` and type the number of a bl
 | 16 | `soldo.tail` | the end of the chain: what to remember of the past | `status` |
 | 17 | **`soldo.judge`** | **the court: the way of a block through the node** | `rules 30000` |
 | 18 | `soldo.store` | the store: a file of blocks and a database | `status`, `find` |
-| 19 | **`soldo.chain`** | **to take a block, to choose a branch, to go back** | `adopt`, `rollback 100` |
+| 19 | **`soldo.chain`** | **to take a block, to choose a branch, to go back** | `rollback 100` |
 | 20 | `soldo.chainfile` | the chain of the C++ node on the disk | `info` |
-| 21 | `soldo.walk` | a run: we check ourselves by the old chain | `rules 30000` |
-| 22 | `soldo.parcel` | a parcel: named values in bytes | - |
-| 23 | `soldo.levin` | an envelope: where one parcel ends and another begins | - |
-| 24 | `soldo.messages` | what nodes say to each other | - |
-| 25 | `soldo.peers` | the address book | `peers` |
-| 26 | `soldo.neighbour` | a neighbour and the wire to it | `peers` |
-| 27 | **`soldo.sync`** | **to catch up with the others, to send out what is new** | `net` |
-| 28 | **`soldo.node`** | **a node among others: meeting, neighbours, parting** | `net`, `status` |
-| 29 | `sldn.net` | sockets and threads | `net` |
-| 30 | **`soldo.pool`** | **the queue: payments that are not in blocks yet** | `pool` |
-| 31 | `soldo.address` | an address: what one tells others to get money | - |
-| 32 | **`soldo.template`** | **a template of the next block** | `mine` |
-| 33 | `sldn.miner` | trying numbers | `mine`, `status` |
-| 34 | `soldo.lone` | a node without neighbours | - |
-| 35 | `soldo.rpc` | what a node answers a wallet | - |
-| 36 | `sldn.http` | the door a wallet knocks at | - |
-| 37 | `sldn.service` | a node without a window: a Windows service | `sldn run` |
-| 38 | `sldn.settings` | [the file of settings](settings-sldn-EN.md) | - |
-| 39 | `sldn.conf` | the values of `sldd.conf` for the first file of settings | - |
-| 40 | `sldn.names` | nodes named by a name, not by an address | - |
-| 41 | `sldn.log` | the journal | - |
-| 42 | `sldn.firewall` | the port of the node in the Windows firewall | - |
+| 21 | `soldo.adopt` | to take the blocks from an `sldd` on the same computer | `adopt` |
+| 22 | `soldo.walk` | a run: we check ourselves by the old chain | `rules 30000` |
+| 23 | `soldo.parcel` | a parcel: named values in bytes | - |
+| 24 | `soldo.levin` | an envelope: where one parcel ends and another begins | - |
+| 25 | `soldo.messages` | what nodes say to each other | - |
+| 26 | `soldo.peers` | the address book | `peers` |
+| 27 | `soldo.neighbour` | a neighbour and the wire to it | `peers` |
+| 28 | **`soldo.sync`** | **to catch up with the others, to send out what is new** | `net` |
+| 29 | **`soldo.node`** | **a node among others: meeting, neighbours, parting** | `net`, `status` |
+| 30 | `sldn.net` | sockets and threads | `net` |
+| 31 | **`soldo.pool`** | **the queue: payments that are not in blocks yet** | `pool` |
+| 32 | `soldo.address` | an address: what one tells others to get money | - |
+| 33 | **`soldo.template`** | **a template of the next block** | `mine` |
+| 34 | `sldn.miner` | trying numbers | `mine`, `status` |
+| 35 | `soldo.lone` | a node without neighbours | - |
+| 36 | `soldo.rpc` | what a node answers a wallet | - |
+| 37 | `sldn.http` | the door a wallet knocks at | - |
+| 38 | `sldn.service` | a node without a window: a Windows service | `sldn run` |
+| 39 | `sldn.settings` | [the file of settings](settings-sldn-EN.md) | - |
+| 40 | `sldn.conf` | the values of `sldd.conf` for the first file of settings | - |
+| 41 | `sldn.names` | nodes named by a name, not by an address | - |
+| 42 | `sldn.log` | the journal | - |
+| 43 | `sldn.firewall` | the port of the node in the Windows firewall | - |
 
 If there is little time, read `soldo.tx`, `soldo.block`, `soldo.signature`, `soldo.judge`, `soldo.chain` and `soldo.sync`. For `soldo.curve` and `soldo.signature` the headers are enough: the main thing is
 said there, and the code is formulas.
@@ -204,7 +205,7 @@ next to them, an SQLite database. There is nothing in it that is not in the bloc
 The database is an ordinary one: `node.db` can be opened and looked at with any program for SQLite.
 
 **To take a block off** is to read it and to remove from the tables what it brought. No separate record of "how it was before" is needed: the block itself has everything. The command `rollback 100` does it a
-hundred times, and `adopt` takes the same blocks again.
+hundred times, and the neighbours will send the same blocks again.
 
 **A bad block** is found out when a part of it is already in. Before every block a mark is put in the database, and everything after the mark is undone at once, instead of remembering what has been done.
 
@@ -271,6 +272,10 @@ invented addresses. A node calls a guest back by itself: if the guest answers on
 
 **The very first neighbour.** A new node has an empty book and nobody to ask. For this there are **seed nodes**: a few names written in the program. They are called only when there is nobody else to call, and tell about the others. A name and not an address,
 because an address changes; `sldn.names` asks what is behind the name again and again.
+
+**Blocks that are here already.** If there is an `sldd` on this computer, it has the whole chain in the file `chain.data`, and there is no need to download it for the second time. The node is told that folder and reads the file from the beginning, block
+after block. The file is trusted no more than a neighbour: the court is the same. The node does not copy such blocks, it remembers where they lie, and compares the hash every time it reads one: the file is not ours, and anything may happen to it. It leaves
+the last ten megabytes alone, because an `sldd` that is still working may take those blocks off and write others over them. They come from the neighbours, like everything after them. Where: `soldo.adopt`, `TzBlockStream` in `soldo.chainfile`.
 
 **One thread thinks, the others carry.** There are many connections, and each waits for its own, so a neighbour has two threads: one reads, one writes. But only one thread touches the chain and the neighbours, the
 thread of the node. The others put events into its queue: "bytes have come", "a neighbour has gone". This is exactly how the main thread of a VCL program lives with its messages, and for the same reason: there is no
@@ -353,7 +358,7 @@ Such requests are refused.
 
 ## 16. Without a window
 
-A node is useful to the network as long as it is on. `sldn run` works without a prompt, until Ctrl+C. `sldn service install` makes it a **service**: it starts together with Windows, before anybody has logged in.
+A node is useful to the network as long as it is on. `sldn` without any words works in a window and listens to commands, `sldn run` is the same without a prompt, until Ctrl+C. `sldn service install` makes it a **service**: it starts together with Windows, before anybody has logged in.
 
 The service does not work as the system but under an account of its own, `NT SERVICE\sldn`, that has rights to the folder of the node and to nothing else. A node listens to strangers all day long; should there be a hole in it,
 the one who gets in will have the chain that everybody knows anyway, and not the whole computer.
@@ -375,7 +380,7 @@ Where: `sldn.service`. The journal is `log` in the folder of the node.
 - **Answers to wallets.** The same 1076 questions to both nodes on one chain, the answers are the same. `tools\net-test.ps1`
 - **The real wallet**, `sldw`, makes two wallets, mines and pays, and the payment gets to the C++ node through ours. `tools\wallet-test.ps1`
 - **Reference values of 2014.** The answers of the curve match the hashes taken from the old code the network has been working on from the beginning.
-- **Damage.** One bit turned over in a random place of the chain: noticed 200 times out of 200. And damage to the code itself, one broken line at a time in a copy of the project: 128 of them, all noticed.
+- **Damage.** One bit turned over in a random place of the chain: noticed 200 times out of 200. And damage to the code itself, one broken line at a time in a copy of the project: 155 of them, all noticed.
   `tests\mutants.pl`
 - **The laboratory.** There are no branches in a chain that has been kept: only the winners are left. So `tests\soldolab.pas` mines little chains itself, with branches, rollbacks and seventeen kinds of deceit, and the real
   core of the C++ node gets the same blocks in the same order. 1521 steps, and the answer, the height and the last block are the same at each of them.
@@ -385,9 +390,9 @@ Where: `sldn.service`. The journal is `log` in the folder of the node.
 - **Two C++ nodes and ours between them.** They do not know of each other, but the blocks of one get to the other, and branches that have parted come together. `tools\net-test.ps1`
 - **The real chain over the wire.** A new C++ node has taken 529 thousand blocks from ours, a new one of ours 368 thousand from a C++ node, the hashes are the same.
 - **Power cuts.** The node is killed at a random moment twelve times in a row, and every time the chain is whole and goes on.
-
+- **A real power failure.** It happened twice while the node was taking the chain from `sldd`; both times the database was whole, and the node went on from the last saved block.
 - **The live network.** Since January 1, 2027 `sldn` connects to real nodes.
 
 ## What is not there yet
 
-Asking the router to open the port (UPnP), and reading the chain that `sldd` of build 782 or later keeps: the node takes it over the network.
+Asking the router to open the port (UPnP).
